@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="build" content="945f19c49b59"><title>The Block Book</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241c19'/%3E%3Cpath d='M4 9h24v7H4z' fill='%23f2c14b'/%3E%3Cpath d='M8 18h9v8H8zM20 18h5v10h-5z' fill='%23fff8ea'/%3E%3C/svg%3E"><style>:root{--ink:#241c19;--cream:#fff8ea;--paper:#fffdf7;--sky:#f4ead8;--brick:#a8492f;--cob:#2743c7;--gold:#f2c14b;--ok:#1f7a53;--warn:#b5361f;--ff:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--fs:Rockwell,"Rockwell Nova","Roboto Slab",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:400 17px/1.5 var(--ff)}
+.bb{min-height:100vh;container-type:inline-size}.bb button,.bb input,.bb select{font:inherit;color:inherit}
+.bb-top{background:var(--brick);background-image:repeating-linear-gradient(0deg,transparent 0 17px,rgba(0,0,0,.13) 17px 19px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.1) 46px 48px)}
+.bb-fascia{background:var(--ink);margin:0 auto;max-width:1180px;padding:18px 22px 12px;border:3px solid var(--gold);border-width:0 3px}.bb-fascia h1{margin:0;font:700 34px/1.1 var(--fs);color:var(--gold);letter-spacing:.5px}.bb-fascia p{margin:3px 0 0;color:#eadfca;font-size:15px}
+.bb-awn{height:30px;max-width:1220px;margin:0 auto;background:repeating-linear-gradient(90deg,var(--cob) 0 40px,var(--cream) 40px 80px);border-radius:0 0 14px 14px;box-shadow:0 5px 9px rgba(0,0,0,.3)}
+.bb-top nav{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;gap:8px;flex-wrap:wrap}.bb .bb-top nav button{border:0;background:var(--cream);border-radius:9px;padding:9px 15px 9px 9px;font-weight:650;cursor:pointer;display:flex;gap:9px;align-items:center}.bb .bb-top nav button.on{background:var(--gold)}.bb-top nav i{font-style:normal;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.bb main{max-width:1180px;margin:0 auto;padding:20px 16px 30px}.bb h2{font:700 25px/1.2 var(--fs);margin:0 0 8px}.bb h3{font-size:18px;line-height:1.25;margin:16px 0 8px}.bb-lead{margin:0 0 14px;max-width:820px}.bb-dim{color:#6b5d52;font-size:15px;margin:8px 0}
+.bb-panel{background:var(--paper);border:2px solid #e2d3b8;border-radius:14px;padding:20px 22px;margin:0 0 18px}.bb-off{opacity:.65}.bb-two{display:grid;grid-template-columns:320px 1fr;gap:26px}.bb-front{width:100%;max-width:280px;display:block;margin:0 0 12px}
+.bb .bb-btn{display:inline-block;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);line-height:1.25}.bb-btn i{font-style:normal}.bb .bb-btn.blue{background:var(--cob);border-color:var(--cob);color:#fff}.bb .bb-btn.gold{background:var(--gold)}.bb .bb-btn.on{background:var(--ok);border-color:var(--ok);color:#fff}.bb .bb-btn.small{padding:7px 12px;font-size:15px}.bb-btn:disabled{opacity:.45;cursor:not-allowed}.bb-btn.on:disabled{opacity:1}
+.bb :focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
+.bb-tag{display:flex;gap:18px;flex-wrap:wrap;border-top:2px dashed #dccaa9;border-bottom:2px dashed #dccaa9;padding:10px 0;margin:14px 0}.bb-tag small{display:block;color:#6b5d52;font-size:14px}.bb-tag b{font-size:19px;font-variant-numeric:tabular-nums}.bb-tag .w{flex-basis:100%}.bb-tag .w b{margin-right:8px}.bb-tag .w small:last-child{display:inline}
+.bb-clues{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bb-ch{font-weight:750;padding:4px 0 8px}.bb-ch.g{color:var(--ok)}.bb-ch.w{color:var(--warn)}.bb-clue{display:block;width:100%;text-align:left;border:2px solid #dccaa9;background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 9px;cursor:pointer}.bb-clue b{display:block}.bb-clue span{font-size:15px;color:#5d5046;line-height:1.35;display:block}.bb-clue.g.on{border-color:var(--ok);background:#e4f4ea}.bb-clue.w.on{border-color:var(--warn);background:#fbe7e1}
+.bb-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}.bb .bb-chip{border:2px solid #dccaa9;border-left-width:6px;background:#fff;border-radius:8px;padding:5px 10px;font-size:15px;cursor:pointer}.bb-chip.g{border-left-color:var(--ok)}.bb-chip.w{border-left-color:var(--warn)}.bb-chip.g.on{background:#d5efdf;border-color:var(--ok)}.bb-chip.w.on{background:#fbdcd3;border-color:var(--warn)}.bb-chip:disabled,.bb-clue:disabled{cursor:default}
+.bb-bank{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-radius:12px;padding:10px 18px;display:flex;gap:26px;align-items:center;margin:0 0 16px;flex-wrap:wrap}.bb-bank small{color:#d8cab2;font-size:14px;margin-right:6px}.bb-bank b{font-size:23px;margin-right:6px;font-variant-numeric:tabular-nums}.bb-bank.bad{background:var(--warn)}.bb-bank.bad small{color:#fff}.bb-bank.bad .bb-bar{background:#7c2010}.bb-bank.bad .bb-bar i{background:#fff}.bb-bar{flex:1;min-width:120px;height:10px;background:#4a3d36;border-radius:6px;overflow:hidden}.bb-bar i{display:block;height:100%;background:var(--gold)}.bb-signed{border:3px solid var(--gold);color:var(--gold);font-weight:800;border-radius:7px;padding:2px 10px;transform:rotate(-3deg)}
+.bb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:0 0 18px}.bb-grid.one{grid-template-columns:1fr}.bb-card{background:var(--paper);border:2px solid #e2d3b8;border-radius:14px;padding:16px 18px}.bb-card.own{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}.bb-card header{display:flex;gap:14px;align-items:center;margin:0 0 12px}.bb-card header .bb-front{width:104px;margin:0;flex:none}.bb-card header>div{flex:1}.bb-card h3{margin:0;font:700 21px/1.2 var(--fs)}.bb-card header p{margin:2px 0 0;color:#5d5046;font-size:15px}.bb-card small{color:#6b5d52;font-weight:650}.bb-h{font-weight:700;margin:0 0 7px}.bb-why{display:block;margin:12px 0 0;font-weight:650}.bb select,.bb input{border:2px solid #cdb994;border-radius:8px;padding:8px 10px;background:#fff;width:100%;margin-top:4px;font-weight:400}
+.bb-moved{margin:12px 0;padding:10px 14px;background:#fff1d6;border-left:5px solid var(--warn);border-radius:8px}.bb-moved .bb-btn{margin-left:6px}
+.bb-todo{margin:0 0 14px;padding:0 0 0 20px}.bb-todo li{margin:3px 0}
+.bb-race p{max-width:820px}.bb-rb{display:grid;grid-template-columns:120px 1fr 120px;gap:12px;align-items:center;margin:8px 0;font-weight:700}.bb-rb div{height:24px;background:#eee1c8;border-radius:6px;overflow:hidden}.bb-rb i{display:block;height:100%;background:var(--cob)}.bb-rb.bot i{background:#8b7f76}.bb-rb b{text-align:right;font-variant-numeric:tabular-nums}
+.bb-step{display:flex;gap:13px;margin:12px 0}.bb-step>span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}.bb-step>div{flex:1;min-width:0}.bb-step p{margin:2px 0 8px}.bb-verd{display:flex;gap:8px;flex-wrap:wrap}.bb .bb-verd button{border:2px solid var(--ink);background:#fff;border-radius:9px;padding:8px 14px;font-weight:650;cursor:pointer}.bb .bb-verd button.on{background:var(--ink);color:#fff}.bb-big{font-size:24px;font-variant-numeric:tabular-nums}
+.bb-years{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;max-width:760px}.bb-y{height:40px;border-radius:5px;background:#ece0c9;display:grid;place-items:center;font-size:13px;color:#7c6e60}.bb-y.rent{background:var(--ok);color:#fff}.bb-y.none{background:#6f655e;color:#fff}.bb-key{font-size:14px;color:#6b5d52}.bb-key i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 10px}.bb-key i:first-child{margin-left:0}.bb-key .rent{background:var(--ok)}.bb-key .none{background:#6f655e}
+.bb-res{border-left:6px solid var(--ink);background:#fbf3e2;border-radius:0 10px 10px 0;padding:12px 16px}.bb-res.up{border-color:var(--ok)}.bb-res.down{border-color:var(--warn)}.bb-call{font-weight:750}.bb-res table{border-collapse:collapse;margin:6px 0 10px}.bb-res td{padding:3px 22px 3px 0}.bb-res td:last-child{text-align:right;font-variant-numeric:tabular-nums;padding-right:0}.bb-res .t td{border-top:2px solid var(--ink);font-weight:750}.bb-notes{font-size:16px}
+.bb-cities{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 18px}.bb-cities a{display:block;border:2px solid var(--cob);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--ink);background:#fff}.bb-cities b{display:block;color:var(--cob)}.bb-cities span{font-size:14px;color:#5d5046;line-height:1.3;display:block}
+.bb-hint{margin:0 0 18px}.bb-hint summary{cursor:pointer;font-weight:700;color:var(--cob)}.bb-hint p{margin:10px 0 0;max-width:820px}
+.bb-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0 0 10px}.bb-form label{font-weight:650}.bb-form .w{grid-column:1/-1}.bb-chg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bb-chg button{border:2px solid #dccaa9;background:#fff;border-radius:9px;padding:9px 12px;text-align:left;cursor:pointer}.bb-chg b{display:block;font-weight:650}.bb-chg span{display:block;color:#5d5046;font-size:14.5px;line-height:1.35;margin-top:2px}.bb .bb-chg button.on{border-color:var(--ok);background:#e4f4ea}
+.bb-checks{list-style:none;padding:0;margin:14px 0 0}.bb-checks li{padding:5px 0;color:#6b4a2a}.bb-checks li.ok{color:var(--ok)}
+.bb-cardwrap canvas{width:100%;height:auto;border-radius:12px;box-shadow:0 5px 18px rgba(0,0,0,.25);display:block}.bb-copy{margin-top:14px}
+.bb footer{max-width:1180px;margin:0 auto;padding:6px 16px 30px;color:#6b5d52;font-size:15px}.bb footer button{border:1px solid #b7a68a;background:none;border-radius:6px;padding:2px 10px;cursor:pointer}
+@container (max-width:900px){.bb-two,.bb-clues,.bb-grid,.bb-form,.bb-chg{grid-template-columns:1fr}.bb-cities{grid-template-columns:1fr 1fr}.bb-card header{flex-wrap:wrap}.bb-rb{grid-template-columns:90px 1fr 92px}.bb-bank{position:static}}
+@media (prefers-reduced-motion:no-preference){.bb-y{transition:background .2s}}
+
+.bb-card header>.bb-old{flex:none;text-align:right;max-width:240px}.bb-card header .bb-old p{margin:0 0 7px;color:var(--ink);line-height:1.3}.bb footer button:disabled{opacity:.45}
+.bb-how{margin:0 0 6px;padding:0 0 0 24px;max-width:820px}.bb-how li{margin:3px 0}
+</style></head><body><div id="app"></div><noscript>The Block Book needs JavaScript. Turn it on in your browser and reload the page.</noscript><script>/* The Block Book: rules and state. BB.init / BB.reduce are pure, so the videos can render any state. */
+(function (root, make) { const m = make(); if (typeof module === 'object' && module.exports) module.exports = m; else root.BB = m; })(typeof self !== 'undefined' ? self : this, function () {
+  const BUDGET = 500000, PICKS = 3, NEED_CHANGES = 5;
+  const CLUES = [
+    { id: 'work', good: 1, name: 'Building work', tip: 'A crane, builders, metal poles around a building, or a fence around a site. Someone is spending money here.' },
+    { id: 'paint', good: 1, name: 'New or fixed-up building', tip: 'New walls, fresh paint or new windows. It looks newer than the buildings beside it.' },
+    { id: 'sign', good: 1, name: 'A new kind of shop', tip: 'A café, gallery or studio that looks newer than the shops around it.' },
+    { id: 'open', good: 1, name: 'Most shops are open', tip: 'Lights on, goods in the window, people going in.' },
+    { id: 'empty', good: 0, name: 'Empty shops', tip: 'Nothing in the window, or a metal cover pulled down over it in the daytime.' },
+    { id: 'board', good: 0, name: 'For-rent or for-sale boards', tip: 'The words change by country: To Let, For Lease, For Sale.' },
+    { id: 'worn', good: 0, name: 'Nobody is fixing it', tip: 'Peeling paint, broken windows, boards over a door, and no builders anywhere.' },
+    { id: 'quiet', good: 0, name: 'Few people around', tip: 'Empty sidewalks and empty parking spaces in the daytime.' },
+  ];
+  const CHANGES = [
+    { id: 'shops', name: 'At least 3 shops are different shops now', tip: 'A new name, and it sells something different. An empty shop that is open now counts here too. A new sign or new paint on the same shop does not count.' },
+    { id: 'filled', name: 'Empty shops filled up, or open shops emptied out', tip: 'One clear shop is enough: empty in one picture, open in the other.' },
+    { id: 'fixed', name: 'A building was repaired or painted', tip: 'New paint, new windows or a new front on a building that was already there.' },
+    { id: 'built', name: 'A new building where there was a gap or an old one', tip: 'It is finished, and it is not in the old picture. Already there in the old picture? Then it does not count.' },
+    { id: 'road', name: 'The road or sidewalk was rebuilt', tip: 'A wider sidewalk, a bike lane, a new crossing, or traffic lights where there were none. New paint on the same lines does not count.' },
+    { id: 'tables', name: 'Outdoor tables, plants or lights appeared', tip: 'Tables, planters, street trees or lights that were not there before.' },
+  ];
+  const VERDICTS = [{ id: 'up', name: 'Took off' }, { id: 'same', name: 'Stayed the same' }, { id: 'down', name: 'Went downhill' }];
+  const money = (n) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const init = () => ({ v: 1, tab: 'practice', first: '', last: '', practice: { clues: [], buy: false, verdict: '', paid: false }, s: {}, locked: false,
+    own: { street: '', city: '', then: '', now: '', changes: [], at: null, moved: false, old: null }, last10: { street: '', city: '', link: '', sign: '', near: '', clues: [], at: null, old: null } });
+  /* Saved work from an earlier visit. Before Dec 22, 2026 the directions were one box (shop); they are two now. */
+  const load = (raw) => { const s = Object.assign(init(), raw), l = Object.assign(init().last10, s.last10); if (l.shop) { const m = l.shop.match(/^(.*?)[,\s]+(?:beside|next to)\s+(.+)$/i); if (!l.sign) l.sign = (m ? m[1] : l.shop).trim(); if (m && !l.near) l.near = m[2].trim(); } delete l.shop; s.last10 = l; s.own = Object.assign(init().own, s.own); if (hasWords(l) && !l.at) l.at = spotOf(l.link); if (s.own.changes.length && !s.own.at) s.own.at = spotOf(s.own.now); return s; };
+  const slot = (st, id) => (id === 'practice' ? st.practice : st.s[id] || { clues: [], buy: false, why: '', verdict: '', paid: false });
+  const spent = (st, D) => D.streets.reduce((a, x) => a + (slot(st, x.id).buy ? x.price : 0), 0);
+  const bought = (st, D) => D.streets.filter((x) => slot(st, x.id).buy);
+  /* The rival looks at one number only: the price. */
+  /* Years of full rent it takes to pay back the price, to the nearest year. */
+  const payback = (x) => Math.round(x.price / (x.rent * 12));
+  const botPicks = (D) => D.streets.slice().sort((a, b) => a.price - b.price).slice(0, PICKS).map((x) => x.id);
+  const rentTotal = (years) => years.reduce((a, r) => a + r * 12, 0);
+  /* Money today = cash left + rent collected + what the shops sell for today. */
+  const total = (ids, D, secret, upTo) => ids.reduce((a, id) => { const x = D.streets.find((q) => q.id === id), k = secret && secret[id]; if (!k || (upTo && !upTo.includes(id))) return a; return a - x.price + rentTotal(k.years) + k.worth; }, BUDGET);
+  function problems(st, D) {
+    const b = bought(st, D), out = [];
+    if (b.length !== PICKS) out.push(b.length < PICKS ? `Buy ${PICKS - b.length} more shop${PICKS - b.length > 1 ? 's' : ''}. You need exactly ${PICKS}.` : `That's ${b.length} shops. Un-buy ${b.length - PICKS}. You need exactly ${PICKS}.`);
+    if (spent(st, D) > BUDGET) out.push(`You're ${money(spent(st, D) - BUDGET)} over your ${money(BUDGET)}. Swap one shop for a cheaper one.`);
+    b.forEach((x) => { const q = slot(st, x.id); if (!q.why) out.push(`${x.name}: choose the clue that made you buy.`); });
+    D.streets.forEach((x) => { if (!slot(st, x.id).clues.length) out.push(`${x.name}: tick at least one clue you can see.`); });
+    return out;
+  }
+  /* Reads a Street View link copied from the address bar. */
+  function parseLink(t) {
+    t = (t || '').trim(); if (!t) return { ok: false, empty: true, msg: '' };
+    if (/maps\.app\.goo\.gl|goo\.gl\/maps/i.test(t)) return { ok: false, msg: 'That is a short Share link, and it hides the date. Copy the long link from the address bar at the top of the browser.' };
+    if (!/^https?:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(t)) return { ok: false, msg: "That isn't a Google Maps link. Copy it from the address bar while you're looking at the street." };
+    const at = t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/), pano = t.match(/!1s([\w-]{15,})/), d = t.match(/!5s(\d{4})(\d{2})/);
+    if (!at || !pano) return { ok: false, msg: "That link opens the map, not a street picture. Copy it while you're standing in the street." };
+    if (!d) return { ok: false, msg: 'This link has no date in it. Click See more dates on the black card, so the strip of pictures opens. Then copy the link again.' };
+    return { ok: true, lat: +at[1], lng: +at[2], pano: pano[1], year: +d[1], month: +d[2] };
+  }
+  /* Google keeps the older date in the link after a click on the newest picture (checked Dec 21, 2026). These two clicks fix it. */
+  const STALE = 'If your picture is newer than that, Google left an old date in the link. On the black card, click See latest date, then See more dates, and copy the link again.';
+  const MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const when = (p) => (p && p.ok ? `${MONTHS[p.month]} ${p.year}` : '');
+  /* A link has to be in the city the student chose. The 12 city buttons say where each city is; 40 km covers its suburbs. */
+  const cityAt = (c) => { const m = c.url.match(/viewpoint=(-?[\d.]+),(-?[\d.]+)/); return { lat: +m[1], lng: +m[2] }; };
+  const cityOf = (p, D) => { const c = D.cities.find((z) => meters(p, cityAt(z)) < 40000); return c ? c.name : ''; };
+  const cityMsg = (p, city, D) => { const c = cityOf(p, D); return c === city ? '' : c ? `This link opens in ${c}, but you chose ${city}. Make them match.` : `This link isn't in ${city}. Use a street in one of the 12 cities.`; };
+  /* Enough words to walk there. Alphabets without spaces between words are counted in letters. */
+  const letters = (t) => (t.match(/[\p{L}\p{N}]/gu) || []).length, dense = (t) => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(t);
+  const streetOk = (t) => letters(t) >= (dense(t) ? 2 : 3);
+  /* Two short answers: a sign or a door number, and what's beside it. "98" and "Burton" are enough. "x", "over there" and "the shop" are not. */
+  const VAGUE = /^[^\p{L}\p{N}]*(it'?s\s+)?((the|this|that|a|an|my|one)\s+)?((empty|other|next|same)\s+)?(shop|store|building|door|place|sign|street|one)?(\s*(over|right|just))?(\s*(there|here))?[^\p{L}\p{N}]*$/iu;
+  const wordsOk = (t) => (letters(t) >= 2 || /\p{N}/u.test(t)) && !/^(\p{L})\1*$/u.test(t.trim()) && !VAGUE.test(t);
+  /* One line for the scorecard. A student who already wrote "next to the bank" or "between two cafés" doesn't get "beside" twice. */
+  const shopLine = (l) => { const s = l.sign.trim(), n = l.near.trim().replace(/^(it'?s\s+)?(beside|next to)\s+/i, ''); return s && n ? (/^(between|near|across|opposite|behind|under|above|below|over|on|left|right|in|at|to|just)\b/i.test(n) ? `${s}, ${n}` : `${s}, beside ${n}`) : s || n; };
+  /* The directions and the clues belong to one spot (Astra's V1 recheck). When the link moves more than 60 meters, they are put away
+     as l.old, and the student picks a door and ticks the clues again. The same spot, or a few steps along the block, keeps them. */
+  const hasWords = (l) => !!(l.sign.trim() || l.near.trim() || l.clues.length);
+  const spotOf = (link) => { const p = parseLink(link); return p.ok ? { lat: p.lat, lng: p.lng, link } : null; };
+  const putAway = (o) => (o.changes.length ? { street: o.street, city: o.city, then: o.then, now: o.at ? o.at.link : o.now, changes: o.changes } : null);
+  function moveLast(l, was, D, typed) {
+    const p = spotOf(l.link); if (!p) return;
+    if (!hasWords(l) || !l.at || meters(l.at, p) <= 60) { if (!hasWords(l) || !l.at) l.at = p; return; }
+    l.old = { street: was.street, city: was.city, link: l.at.link, sign: l.sign, near: l.near, clues: l.clues }; const from = cityOf(l.at, D), to = cityOf(p, D); l.sign = ''; l.near = ''; l.clues = []; l.at = p;
+    if (!typed && !(to && l.city === to && from !== to)) { l.street = ''; l.city = to; } /* a pasted link: the old street name goes too, unless the new city was chosen first */
+  }
+  const place = (street, city, p, D) => { const s = street.trim(); if (!streetOk(s) || !city) return { ok: false, text: 'Street and city', msg: 'Type the street name and choose the city.' }; const m = p && p.ok ? cityMsg(p, city, D) : ''; return { ok: !m, text: 'Street and city', msg: m || `${s}, ${city}` }; };
+  const goodOf = (ids) => CLUES.filter((c) => c.good && ids.includes(c.id)).map((c) => c.id), warnOf = (ids) => CLUES.filter((c) => !c.good && ids.includes(c.id)).map((c) => c.id);
+  const meters = (a, b) => { const r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos(((a.lat + b.lat) / 2) * r), y = (b.lat - a.lat) * r; return Math.sqrt(x * x + y * y) * 6371000; };
+  function checkOwn(own, D) {
+    const a = parseLink(own.then), b = parseLink(own.now), r = [];
+    r.push({ ok: a.ok && a.year <= 2012, text: 'Then link', msg: a.empty ? 'Paste the link to the old view.' : !a.ok ? a.msg : a.year > 2012 ? `This view is from ${when(a)}. You need one from 2012 or earlier.` : `${when(a)}` });
+    r.push({ ok: b.ok && b.year >= 2022, text: 'Now link', msg: b.empty ? 'Paste the link to the newest view.' : !b.ok ? b.msg : b.year < 2022 ? `This link says ${when(b)}, and you need 2022 or later. ${STALE}` : `${when(b)}` });
+    if (a.ok && b.ok) { const m = meters(a, b); const twin = a.pano === b.pano; r.push({ ok: m <= 60 && !twin, text: 'Same spot', msg: twin ? 'These links open the same picture. Reopen both, check the date on the black card, and copy them again.' : m <= 60 ? 'Both views are from the same place.' : `The two views are ${m < 1000 ? Math.round(m) + ' meters' : Math.round(m / 1000).toLocaleString('en-US') + ' kilometers'} apart. Go back to the same spot (60 meters or less).` });
+      const near = D.streets.concat([D.practice]).find((s) => meters(a, s.at) < 700); r.push({ ok: !near, text: 'Not a street from the game', msg: near ? `That is ${near.name}, one of the streets in the game. Find a different one.` : 'This one is yours.' }); }
+    r.push(place(own.street, own.city, b.ok ? b : a, D));
+    const n = own.changes.length; r.push({ ok: n >= NEED_CHANGES, text: 'Changes', msg: n >= NEED_CHANGES ? `${n} of 6. That's more than any of your six streets.` : `${n} of 6. The most changed of your six streets has ${NEED_CHANGES - 1}, so you need ${NEED_CHANGES}. Look at the whole block, both sides.` });
+    return r;
+  }
+  function checkLast(l, D) {
+    const p = parseLink(l.link), good = goodOf(l.clues).length, nearOk = wordsOk(l.near) && l.near.trim().toLowerCase() !== l.sign.trim().toLowerCase();
+    return [
+      { ok: p.ok && p.year >= 2022, text: 'Link', msg: p.empty ? 'Paste the link to the newest view.' : !p.ok ? p.msg : p.year < 2022 ? `This link says ${when(p)}, and you need the newest picture. ${STALE}` : when(p) },
+      place(l.street, l.city, p, D),
+      { ok: wordsOk(l.sign), text: 'Sign or door number', msg: wordsOk(l.sign) ? l.sign.trim() : l.sign.trim() ? 'Amara needs more than that to find it. Write the words on the sign, or the number on the door.' : 'Write the words on the sign, or the number on the door.' },
+      { ok: nearOk, text: "What's beside it", msg: nearOk ? l.near.trim() : l.near.trim() ? 'Amara needs more than that. Name the shop or the thing beside it.' : "Name the shop or the thing beside it, so Amara knows she's at the right door." },
+      { ok: good >= 2, text: 'Clues', msg: good >= 2 ? `${good} clues that money is coming in.` : 'Tick at least 2 clues that money is coming in (the ones with a green edge).' },
+    ];
+  }
+  const allPaid = (st, D) => D.streets.every((x) => slot(st, x.id).paid);
+  function scoreGaps(st, D) {
+    const g = [];
+    if (!allPaid(st, D)) g.push('Finish Payday: run the years on all six streets.');
+    if (!checkOwn(st.own, D).every((r) => r.ok)) g.push('Finish Your Street: every line has to be green.');
+    if (!checkLast(st.last10, D).every((r) => r.ok)) g.push("Finish Amara's shop, at the bottom of Your Street: every line has to be green.");
+    if (!st.first.trim() || !st.last.trim()) g.push('Type your first and last name.');
+    return g;
+  }
+  function reduce(st, a, D) {
+    st = JSON.parse(JSON.stringify(st));
+    const up = (id, f) => { if (id === 'practice') f(st.practice); else { st.s[id] = slot(st, id); f(st.s[id]); } };
+    const tog = (arr, x) => (arr.includes(x) ? arr.filter((y) => y !== x) : arr.concat([x]));
+    switch (a.t) {
+      case 'tab': st.tab = a.tab; break;
+      case 'clue': if (a.id !== 'practice' && st.locked) break; up(a.id, (q) => { q.clues = tog(q.clues, a.clue); if (q.why && !q.clues.includes(q.why)) q.why = ''; }); break;
+      case 'buy': if (a.id !== 'practice' && st.locked) break; up(a.id, (q) => { if (a.id === 'practice' && !q.buy && !q.clues.length) return; q.buy = !q.buy; if (!q.buy) q.why = ''; }); break;
+      case 'why': if (st.locked) break; up(a.id, (q) => { q.why = a.clue; }); break;
+      case 'lock': if (!problems(st, D).length) st.locked = true; break;
+      case 'verdict': up(a.id, (q) => { if (!q.paid) q.verdict = a.v; }); break;
+      case 'paid': up(a.id, (q) => { if (q.verdict) q.paid = true; }); break;
+      /* The ticks belong to one block too. A Now link from another block puts that block's answers away as o.old, and they come back
+         when its link comes back or when the student clicks the button (Astra's V2 review: a wrong link used to erase them for good). */
+      case 'own': { const o = st.own; o[a.k] = a.v; if (a.k !== 'now') break; const p = spotOf(a.v); if (!p) break; if (o.changes.length && o.at && meters(o.at, p) <= 60) { o.at = { ...o.at, link: a.v }; break; }
+        const q = o.old && spotOf(o.old.now); if (q && meters(q, p) <= 60) { st.own = { ...o.old, now: a.v, at: p, moved: false, old: putAway(o) }; break; }
+        if (o.changes.length && o.at) { if (!o.old || o.changes.length >= o.old.changes.length) o.old = putAway(o); o.changes = []; o.street = ''; o.moved = true; } o.at = p; break; }
+      case 'oldown': { const o = st.own, q = o.old; if (q) st.own = { ...q, at: spotOf(q.now), moved: false, old: putAway(o) }; break; }
+      case 'change': { const o = st.own; o.changes = tog(o.changes, a.id); o.moved = false; o.at = spotOf(o.now); break; }
+      case 'last10': { const l = st.last10, was = { street: l.street, city: l.city }; l[a.k] = a.v; if (a.k === 'link') moveLast(l, was, D); else if (a.k === 'sign' || a.k === 'near') l.at = spotOf(l.link); break; }
+      case 'lastclue': st.last10.clues = tog(st.last10.clues, a.clue); st.last10.at = spotOf(st.last10.link); break;
+      case 'oldlast': { const l = st.last10, o = l.old; if (!o) break; st.last10 = { ...o, at: spotOf(o.link), old: hasWords(l) ? { street: l.street, city: l.city, link: l.link, sign: l.sign, near: l.near, clues: l.clues } : null }; break; }
+      /* The shop is often on the street they just found, so its link, street and city can be filled in from there. */
+      case 'usenow': if (parseLink(st.own.now).ok) { const l = st.last10, was = { street: l.street, city: l.city }; Object.assign(l, { link: st.own.now, street: st.own.street, city: st.own.city }); moveLast(l, was, D, true); } break;
+      case 'name': st[a.k] = a.v; break;
+      case 'reset': return init();
+    }
+    return st;
+  }
+  const fileBase = (st) => [st.first, st.last].map((x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')).join('_');
+  return { BUDGET, PICKS, NEED_CHANGES, CLUES, CHANGES, VERDICTS, money, init, load, shopLine, slot, spent, bought, botPicks, payback, rentTotal, total, problems, parseLink, when, meters, checkOwn, checkLast, goodOf, warnOf, cityOf, allPaid, scoreGaps, reduce, fileBase };
+});
+
+/* The Block Book: the screens. BBV.view(state, data, meta) returns HTML and touches nothing, so a video can draw any state. */
+(function (root, make) { const m = make(typeof require === 'function' ? require('./core.js') : root.BB); if (typeof module === 'object' && module.exports) module.exports = m; else root.BBV = m; })(typeof self !== 'undefined' ? self : this, function (B) {
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const $ = B.money;
+  const TABS = [['practice', '1', 'Practice Street'], ['six', '2', 'Six Shops'], ['payday', '3', 'Payday'], ['own', '4', 'Your Street'], ['card', '★', 'Scorecard']];
+  const AWN = ['#2743c7', '#c8452f', '#1f7a53', '#d98a12', '#7a3aa8', '#0f7f93'];
+  const front = (c, open) => `<svg class="bb-front" viewBox="0 0 120 84" aria-hidden="true"><rect x="6" y="18" width="108" height="64" fill="#b98a6a"/><rect x="6" y="10" width="108" height="13" fill="#2a2320"/><path d="M4 23h112l5 17H-1z" fill="#fff8ea"/>${[0, 2, 4, 6].map((i) => `<path d="M${4 + i * 16} 23h16l${(i - 3) * 0.7 + 0.7} 17h-17z" fill="${c}"/>`).join('')}<rect x="14" y="46" width="58" height="30" fill="${open ? '#ffe7a6' : '#dfe6ea'}" stroke="#2a2320" stroke-width="2"/><rect x="82" y="46" width="22" height="36" fill="#6b3d2a" stroke="#2a2320" stroke-width="2"/><circle cx="99" cy="65" r="1.8" fill="#f2c14b"/></svg>`;
+  const clueBtns = (sel, act, id, dis) => `<div class="bb-clues">${[1, 0].map((g) => `<div class="bb-cluecol"><div class="bb-ch ${g ? 'g' : 'w'}">${g ? 'Money is coming in' : 'Warning signs'}</div>${B.CLUES.filter((c) => c.good === g).map((c) => `<button class="bb-clue ${g ? 'g' : 'w'} ${sel.includes(c.id) ? 'on' : ''}" data-a="${act}" data-id="${id}" data-v="${c.id}" aria-pressed="${sel.includes(c.id)}" ${dis ? 'disabled' : ''}><b>${sel.includes(c.id) ? '✓ ' : ''}${esc(c.name)}</b><span>${esc(c.tip)}</span></button>`).join('')}</div>`).join('')}</div>`;
+  const chips = (sel, act, id, dis) => `<div class="bb-chips">${B.CLUES.map((c) => `<button class="bb-chip ${c.good ? 'g' : 'w'} ${sel.includes(c.id) ? 'on' : ''}" title="${esc(c.tip)}" data-a="${act}" data-id="${id}" data-v="${c.id}" aria-pressed="${sel.includes(c.id)}" ${dis ? 'disabled' : ''}>${sel.includes(c.id) ? '✓ ' : ''}${esc(c.name)}</button>`).join('')}</div>`;
+  const tagFor = (x) => `<div class="bb-tag"><div><small>Shop price</small><b>${$(x.price)}</b></div><div><small>Rent, if someone rents it</small><b>${$(x.rent)} a month</b></div><div class="w"><small>Rent pays back the price in</small><b>about ${B.payback(x)} years</b><small>if it's rented the whole time</small></div></div>`;
+  const link = (url, text, cls) => `<a class="bb-btn ${cls || ''}" href="${esc(url)}" target="_blank" rel="noopener">${text} <i>↗</i></a>`;
+  const yearsRow = (k, upto, y0) => `<div class="bb-years">${k.years.map((r, i) => `<div class="bb-y ${i <= upto ? (r ? 'rent' : 'none') : ''}"><b>${String(y0 + i).slice(2)}</b></div>`).join('')}</div>`;
+  const clueNames = (ids) => ids.map((c) => B.CLUES.find((x) => x.id === c).name);
+  const join = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+
+  /* One street's payday: today's link, the student's own call, then the years. */
+  function payday(x, q, k, meta, own) {
+    const run = meta.run && meta.run.id === x.id ? meta.run.i : q.paid ? k.years.length - 1 : -1, done = q.paid && !(meta.run && meta.run.id === x.id);
+    const rent = B.rentTotal(k.years.slice(0, run + 1)), y0 = 2011;
+    const busy = !!meta.run && !(meta.run.id === x.id), diff = k.worth - x.price, made = B.rentTotal(k.years) + diff;
+    const right = q.verdict === k.verdict, vn = (v) => B.VERDICTS.find((z) => z.id === v).name.toLowerCase();
+    const seen = q.clues.filter((c) => k.clues.includes(c)), missed = k.clues.filter((c) => !q.clues.includes(c));
+    return `<div class="bb-step"><span>1</span><div><p>Open the street as it looks now. Stand in the same spot and look the same way.</p>${link(k.nowUrl, 'Open the ' + k.nowDate.split(' ').pop() + ' view', 'blue')}</div></div>
+      <div class="bb-step"><span>2</span><div><p>What happened to this street? <span class="bb-dim">Empty shops opened up: took off. Open shops shut down: went downhill. Almost nothing moved: stayed the same.</span></p><div class="bb-verd">${B.VERDICTS.map((v) => `<button data-a="verdict" data-id="${x.id}" data-v="${v.id}" class="${q.verdict === v.id ? 'on' : ''}" ${q.paid ? 'disabled' : ''}>${v.name}</button>`).join('')}</div></div></div>
+      <div class="bb-step"><span>3</span><div>${run < 0 ? `<button class="bb-btn gold" data-a="run" data-id="${x.id}" ${q.verdict && !busy ? '' : 'disabled'}>Run the years ▶</button>${busy ? '<p class="bb-dim">The years are running on another street. Wait for its boxes to stop.</p>' : q.verdict ? '' : '<p class="bb-dim">Answer step 2 first.</p>'}` : `<p><b>${run < k.years.length - 1 || !done ? y0 + run : '2011 to ' + (y0 + k.years.length - 1)}</b> · rent collected: <b class="bb-big">${$(rent)}</b></p>${yearsRow(k, run, y0)}<p class="bb-key"><i class="rent"></i> someone rents it <i class="none"></i> empty, no rent</p>`}
+      ${done ? `<div class="bb-res ${k.verdict}"><p class="bb-call">${right ? `You're right: this street ${k.verdict === 'same' ? 'stayed the same' : vn(k.verdict)}.` : `We say this street ${k.verdict === 'same' ? 'stayed the same' : vn(k.verdict)}. Look again: ${esc(k.look)}`}</p><p>${esc(k.story)}</p>
+        <table><tr><td>Price paid</td><td>−${$(x.price)}</td></tr><tr><td>Rent collected</td><td>+${$(B.rentTotal(k.years))}</td></tr><tr><td>What the shop sells for today</td><td>+${$(k.worth)}</td></tr><tr class="t"><td>${own ? 'This shop made you' : 'This shop would have made you'}</td><td>${$(made)}</td></tr></table>${diff < 0 ? `<p>It sells for ${$(-diff)} less than ${own ? 'you paid' : 'the price then'}. ${made > 0 ? `Add the rent, and ${own ? "you're" : "you'd be"} still ${$(made)} ahead.` : `The rent didn't make up for it.`}</p>` : ''}
+        <p class="bb-notes"><b>The clues in the old view:</b> ${esc(k.notes)}${seen.length ? ` You ticked ${seen.length} of the ${k.clues.length}.` : ''}${missed.length ? ` You didn't tick: ${esc(join(clueNames(missed)).toLowerCase())}.` : ''}</p></div>` : ''}</div></div>`;
+  }
+  function vPractice(st, D, m) {
+    const x = D.practice, q = st.practice;
+    return `<section class="bb-panel" data-part="a"><h2>Practice Street: ${esc(x.street)}, ${esc(x.city)}</h2><p class="bb-lead">Learn the clues here first. Nothing on this page counts yet.</p>
+      <div class="bb-two"><div>${front(AWN[0], 1)}${link(x.thenUrl, 'Open the ' + x.thenDate.split(' ').pop() + ' view', 'blue')}<p class="bb-dim">It opens Google Maps in a new tab, in ${esc(x.thenDate)}. Click the road to walk. Drag to look around.</p>${tagFor(x)}<button class="bb-btn ${q.buy ? 'on' : 'gold'}" data-a="buy" data-id="practice" ${q.paid || (!q.buy && !q.clues.length) ? 'disabled' : ''}>${q.buy ? '✓ Bought. Click to undo' : 'Buy the practice shop'}</button>${q.buy || q.clues.length ? '' : '<p class="bb-dim">Tick the clues you can see first.</p>'}</div>
+      <div><h3>Tick every clue you can see in ${esc(x.thenDate.split(' ').pop())}</h3>${clueBtns(q.clues, 'clue', 'practice')}</div></div></section>
+      <section class="bb-panel ${q.buy ? '' : 'bb-off'}" data-part="b"><h2>Payday on the practice street</h2>${q.buy ? payday({ ...x, id: 'practice' }, q, x.k, m, 1) : '<p class="bb-dim">Buy the practice shop first.</p>'}</section>`;
+  }
+  function vSix(st, D) {
+    const sp = B.spent(st, D), n = B.bought(st, D).length, pr = B.problems(st, D), left = B.BUDGET - sp;
+    return `<section class="bb-bank ${left < 0 ? 'bad' : ''}"><div><small>Your money</small><b>${$(left)}</b><small>left of ${$(B.BUDGET)}</small></div><div><small>Shops bought</small><b>${n} of ${B.PICKS}</b></div><div class="bb-bar"><i style="width:${Math.min(100, (sp / B.BUDGET) * 100)}%"></i></div>${st.locked ? '<div class="bb-signed">Deal signed</div>' : ''}</section>
+      <p class="bb-lead">${st.locked ? 'Your three shops are yours. Go to <b>Payday</b>.' : 'Walk all six streets in the old view, one block each. The shop for sale is on the block where the blue button opens. Tick the clues you see. Then buy exactly 3 shops. Leave <b>See more dates</b> alone until the deal is signed.'}</p>${st.locked ? '' : '<p class="bb-lead"><b>The year changed on the black card?</b> Close that tab and click the blue button again. If it keeps changing, stay where the blue button puts you, turn all the way around, and judge only what you see in the old year. That counts.</p>'}
+      <div class="bb-grid">${D.streets.map((x, i) => { const q = B.slot(st, x.id); return `<article class="bb-card ${q.buy ? 'own' : ''}"><header>${front(AWN[i], 1)}<div><small>Street ${i + 1}</small><h3>${esc(x.name)}</h3><p>${esc(x.city)}, ${esc(x.country)}</p></div></header>${link(x.thenUrl, 'Open the ' + x.thenDate.split(' ').pop() + ' view', 'blue')}${tagFor(x)}<p class="bb-h">Clues I can see</p>${chips(q.clues, 'clue', x.id, st.locked)}<button class="bb-btn ${q.buy ? 'on' : 'gold'}" data-a="buy" data-id="${x.id}" ${st.locked ? 'disabled' : ''}>${q.buy ? '✓ Bought' + (st.locked ? '' : '. Click to undo') : 'Buy this shop'}</button>${q.buy ? `<label class="bb-why">The clue that made me buy <select data-a="why" data-id="${x.id}" ${st.locked ? 'disabled' : ''}><option value="">Choose one you ticked</option>${q.clues.map((c) => `<option value="${c}" ${q.why === c ? 'selected' : ''}>${esc(clueNames([c])[0])}</option>`).join('')}</select></label>` : ''}</article>`; }).join('')}</div>
+      ${st.locked ? '' : `<section class="bb-panel"><h2>Sign the deal</h2>${pr.length ? `<ul class="bb-todo">${pr.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '<p>Three shops, inside your budget, with a reason for each one. Once you sign, you can\'t change them.</p>'}<button class="bb-btn gold" data-a="lock" ${pr.length ? 'disabled' : ''}>Sign the deal</button></section>`}`;
+  }
+  function vPay(st, D, m) {
+    if (!st.locked) return '<section class="bb-panel"><h2>Payday</h2><p>Buy your three shops and sign the deal first. Go to <b>Six Shops</b>.</p></section>';
+    if (!m.secret) return '<section class="bb-panel"><p>Opening the books…</p></section>';
+    const paid = D.streets.filter((x) => B.slot(st, x.id).paid && !(m.run && m.run.id === x.id)).map((x) => x.id), bot = B.botPicks(D), mine = B.bought(st, D).map((x) => x.id);
+    const you = B.total(mine, D, m.secret, paid), riv = B.total(bot, D, m.secret, paid), all = B.allPaid(st, D) && !m.run, mx = Math.max(you, riv, B.BUDGET);
+    return `<section class="bb-panel bb-race" data-part="race">${paid.length || m.run ? '' : '<p class="bb-call">✓ Deal signed. Your three shops are locked.</p>'}<h2>${all ? (you > riv ? 'You beat Bargain Bot' : you === riv ? 'A tie with Bargain Bot' : 'Bargain Bot is ahead') : 'You against Bargain Bot'}</h2><p>Bargain Bot is a computer buyer. It started with the same ${$(B.BUDGET)}, and it always buys the 3 cheapest shops: ${join(bot.map((id) => 'Street ' + (D.streets.findIndex((z) => z.id === id) + 1)))}.</p>
+      ${[['You', you, 'you'], ['Bargain Bot', riv, 'bot']].map(([n, v, c]) => `<div class="bb-rb ${c}"><span>${n}</span><div><i style="width:${(v / mx) * 100}%"></i></div><b>${$(v)}</b></div>`).join('')}
+      <p class="bb-dim">Money today = the money you didn't spend + the rent + what your shops sell for today. This game leaves out costs like repairs and taxes. ${all ? '' : `Streets finished: ${paid.length} of 6. Until you run a street's years, its shop counts as the price paid.`}</p></section>
+      <div class="bb-grid one">${D.streets.map((x, i) => { const q = B.slot(st, x.id), own = q.buy; return `<article class="bb-card wide ${own ? 'own' : ''}" data-part="${x.id}"><header>${front(AWN[i], 1)}<div><small>Street ${i + 1}${own ? ' · your shop' : bot.includes(x.id) ? ' · Bargain Bot\'s shop' : ''}${own && bot.includes(x.id) ? ' · Bargain Bot\'s shop too' : ''}</small><h3>${esc(x.name)}</h3><p>${esc(x.city)}, ${esc(x.country)} · ${$(x.price)} · ${$(x.rent)} a month</p></div><div class="bb-old">${own && q.why ? `<p>I bought it because:<br><b>${esc(clueNames([q.why])[0])}</b></p>` : ''}${link(x.thenUrl, 'Open the ' + x.thenDate.split(' ').pop() + ' view', 'small')}</div></header>${payday(x, q, m.secret[x.id], m, own)}</article>`; }).join('')}</div>`;
+  }
+  const checks = (r) => `<ul class="bb-checks">${r.map((c) => `<li class="${c.ok ? 'ok' : ''}"><b>${c.ok ? '✓' : '•'} ${esc(c.text)}</b> ${esc(c.msg)}</li>`).join('')}</ul>`;
+  const citySel = (v, a) => `<select data-a="${a}" data-k="city"><option value="">Choose a city</option>${B.CITIES_FROM.map((c) => `<option ${v === c.name ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`;
+  function vOwn(st, D) {
+    B.CITIES_FROM = D.cities; const o = st.own, l = st.last10;
+    return `<section class="bb-panel"><h2>Find a street that changed more than all six</h2><ol class="bb-how"><li>Pick a city. Its button opens a street in a part of the city that changed.</li><li>Walk until one building looks too new for its street. Stand in the middle of that block.</li><li>Open a picture from 2012 or earlier. The new building was already there? Look for what did change, or walk on.</li><li>Count from corner to corner, both sides. You need 5 of the 6 kinds of change below. One building can count for more than one.</li></ol><p class="bb-dim">The black card should say <b>Google Street View</b>. If it doesn't, you clicked somebody's own photo: go back and click the road.</p>
+      <div class="bb-cities">${D.cities.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.name)}</b><span>${esc(c.area)}</span></a>`).join('')}</div>
+      <details class="bb-hint"><summary>Still no five after 15 minutes? Click here</summary><p>${esc(D.hint.text)} You can turn in this street.</p><p><a class="bb-btn" href="${esc(D.hint.url)}" target="_blank" rel="noopener">Open the Toronto street ↗</a></p></details>
+      <div class="bb-form"><label>Street name<input data-a="own" data-k="street" value="${esc(o.street)}" placeholder="On the black card. No name there? The name of the nearest shop" maxlength="60"></label><label>City${citySel(o.city, 'own')}</label><label class="w">Now link (2022 or later): copy this one first<input data-a="own" data-k="now" value="${esc(o.now)}" placeholder="Click See latest date, then See more dates, then copy the address bar"></label><label class="w">Then link (2012 or earlier)<input data-a="own" data-k="then" value="${esc(o.then)}" placeholder="Click an old picture in the strip, then copy the address bar"></label></div>
+      ${o.old && !B.checkOwn(o, D).every((r) => r.ok) ? '<p class="bb-moved"><b>This Now link is from a different block.</b> Wrong link? <button class="bb-btn small" data-a="oldown">Put my last block back</button><br>New block? Type its street name, and tick what changed there.</p>' : o.moved ? '<p class="bb-moved"><b>You changed streets.</b> Type the street name, and tick what changed on this block.</p>' : ''}<h3>What changed on this block? Tick only what you can point at</h3><div class="bb-chg">${B.CHANGES.map((c) => `<button data-a="change" data-v="${c.id}" class="${o.changes.includes(c.id) ? 'on' : ''}" aria-pressed="${o.changes.includes(c.id)}"><b>${o.changes.includes(c.id) ? '✓ ' : ''}${esc(c.name)}</b><span>${esc(c.tip)}</span></button>`).join('')}</div>${checks(B.checkOwn(o, D))}${B.parseLink(o.then).ok && B.parseLink(o.now).ok ? `<p class="bb-flip"><a class="bb-btn small" href="${esc(o.then)}" target="_blank" rel="noopener">Open then ↗</a> <a class="bb-btn small" href="${esc(o.now)}" target="_blank" rel="noopener">Open now ↗</a></p>` : ''}</section>
+      <section class="bb-panel"><h2>One last shop, on a street as it looks today</h2><p class="bb-lead">Choose a shopping street in one of the 12 cities, in its newest view. It can be the street you just found. Which shop would you buy for Amara and keep for 10 years? She gets the street name and your directions, so write a door she can find. This link stays here. The two links you turn in are the ones above.</p>${B.parseLink(o.now).ok ? '<p class="bb-now"><button class="bb-btn small" data-a="usenow">Use my Now link</button> <span class="bb-dim">Only if you can see the door from that view. Walked farther? Click See more dates in front of the door, and copy that link instead.</span></p>' : ''}${l.old && !B.checkLast(l, D).slice(2).every((r) => r.ok) ? `<p class="bb-moved"><b>You changed streets.</b> Pick a door here and check your clues again. <button class="bb-btn small" data-a="oldlast">Put my other shop back</button></p>` : ''}
+      <div class="bb-form"><label>Street name<input data-a="last10" data-k="street" value="${esc(l.street)}" maxlength="60"></label><label>City${citySel(l.city, 'last10')}</label><label class="w">Link to the newest view<input data-a="last10" data-k="link" value="${esc(l.link)}" placeholder="Click See more dates, then copy the address bar"></label><label>The shop I would buy: a sign or a door number<input data-a="last10" data-k="sign" value="${esc(l.sign)}" placeholder="empty shop, number 12" maxlength="36"></label><label>What's beside it?<input data-a="last10" data-k="near" value="${esc(l.near)}" placeholder="the bank" maxlength="36"></label></div>${B.parseLink(l.link).ok ? `<p class="bb-flip"><a class="bb-btn small" href="${esc(l.link)}" target="_blank" rel="noopener">Open this link ↗</a> <span class="bb-dim">Can you find the shop from your own words, and see every clue you ticked?</span></p>` : ''}
+      <h3>The clues I can see today</h3>${chips(l.clues, 'lastclue', 'last')}${checks(B.checkLast(l, D))}</section>`;
+  }
+  function vCard(st, D, m) {
+    const g = B.scoreGaps(st, D);
+    return `<section class="bb-panel"><h2>Your scorecard</h2><div class="bb-form"><label>First name<input data-a="name" data-k="first" value="${esc(st.first)}" maxlength="24"></label><label>Last name<input data-a="name" data-k="last" value="${esc(st.last)}" maxlength="24"></label></div>
+      ${g.length ? `<p><b>Before you save it:</b></p><ul class="bb-todo">${g.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Everything is done. Save the picture, then open it. Check your name, your three shops, and Amara\'s shop: the right door, the right city, and both reasons. Then turn it in with your two links.</p>'}
+      <button class="bb-btn gold" data-a="save" ${g.length ? 'disabled' : ''}>Save my scorecard</button>${m.saved ? `<p class="bb-dim">Saved as <b>${esc(m.saved)}</b>. Most browsers put it in your Downloads folder.</p>` : m.changed ? `<p class="bb-moved"><b>Your picture changed.</b> ${g.length ? 'Finish the list above, then save it again.' : 'Save it again, and turn in the new one.'}</p>` : ''}
+      ${g.length ? '' : `<div class="bb-copy"><h3>Your two links, ready to paste</h3><button class="bb-btn small" data-a="copy" data-v="then">Copy the then link</button> <button class="bb-btn small" data-a="copy" data-v="now">Copy the now link</button> <span class="bb-dim">${esc(m.copied || '')}</span></div>`}</section><div class="bb-cardwrap"><canvas id="bb-canvas" width="1600" height="1000" aria-label="Your scorecard picture"></canvas></div>`;
+  }
+  function view(st, D, m) {
+    m = m || {}; const done = { practice: st.practice.paid, six: st.locked, payday: B.allPaid(st, D), own: B.checkOwn(st.own, D).every((r) => r.ok) && B.checkLast(st.last10, D).every((r) => r.ok), card: !B.scoreGaps(st, D).length };
+    return `<div class="bb"><header class="bb-top"><div class="bb-fascia"><h1>The Block Book</h1><p>Larkmere Row · shops for families who want to open one</p></div><div class="bb-awn"></div><nav>${TABS.map(([id, n, t]) => `<button data-a="tab" data-v="${id}" class="${st.tab === id ? 'on' : ''}" ${st.tab === id ? 'aria-current="page"' : ''}><i>${done[id] ? '✓' : n}</i>${t}</button>`).join('')}</nav></header>
+      <main>${{ practice: vPractice, six: vSix, payday: vPay, own: vOwn, card: vCard }[st.tab](st, D, m)}</main>
+      <footer>Game prices and game rents, in dollars on every street so you can compare them. Repairs and taxes are left out. Your work stays in this browser on this computer. <button data-a="reset" ${m.run ? 'disabled' : ''}>${m.sure ? 'Click again to erase everything' : 'Reset'}</button></footer></div>`;
+  }
+  return { view, AWN, clueNames, join };
+});
+
+/* The scorecard picture: drawn by the page, no Street View pictures in it. BBCARD(canvas, state, data, secret) */
+(function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f; else root.BBCARD = f(root.BB, root.BBV); })(typeof self !== 'undefined' ? self : this, function (B, V) {
+  return function (cv, st, D, secret) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, FS = 'Rockwell, "Roboto Slab", Georgia, serif', FF = '"Avenir Next", "Segoe UI", system-ui, Roboto, sans-serif', INK = '#241c19', DIM = '#5d5046';
+    const cut = []; /* what did not fit */
+    const t = (s, X, Y, font, col, max, al) => { x.font = font; const full = String(s); x.fillStyle = col || INK; x.textAlign = al || 'left'; s = String(s); if (max) { while (x.measureText(s).width > max && s.length > 2) s = s.slice(0, -2).trimEnd() + '…'; } if (s !== full) cut.push(full); x.fillText(s, X, Y); };
+    const wrap = (s, X, Y, font, col, max, lh, lines) => { x.font = font; const w = String(s).split(' '); let l = '', n = 0; for (let i = 0; i < w.length; i++) { const c = l ? l + ' ' + w[i] : w[i]; if (x.measureText(c).width > max && l) { n++; if (n === lines) { t(l + ' ' + w.slice(i).join(' '), X, Y, font, col, max); return Y; } t(l, X, Y, font, col); Y += lh; l = w[i]; } else l = c; } t(l, X, Y, font, col, max); return Y; };
+    /* The biggest size that fits, so a long street name shrinks and never runs into anything. */
+    const fit = (s, X, Y, size, min, face, col, max) => { while (size > min) { x.font = `700 ${size}px ${face}`; if (x.measureText(s).width <= max) break; size -= 2; } t(s, X, Y, `700 ${size}px ${face}`, col, max); };
+    const box = (X, Y, w, h, c, r) => { x.fillStyle = c; x.beginPath(); x.roundRect(X, Y, w, h, r || 0); x.fill(); };
+    /* A drawn shop: shut and gray for the old year, open and lit for today. Not a picture of the student's street. */
+    const shop = (X, Y, open) => {
+      box(X, Y, 300, 190, open ? '#c98a5f' : '#a59a90', 6); box(X, Y, 300, 34, open ? INK : '#6f655e', 6);
+      for (let i = 0; i < 10; i++) { x.fillStyle = open ? (i % 2 ? '#fff8ea' : '#2743c7') : (i % 2 ? '#c9c0b5' : '#b3a99e'); x.fillRect(X + i * 30, Y + 34, 30, 26); }
+      box(X + 22, Y + 78, 156, 84, open ? '#ffe7a6' : '#8b8178', 3); box(X + 204, Y + 78, 70, 112, open ? '#6b3d2a' : '#7a7068', 3);
+      if (open) { [[52, 26], [100, 34], [148, 26]].forEach(([a, r]) => { x.fillStyle = '#d98a12'; x.beginPath(); x.ellipse(X + a, Y + 150, r * 0.75, 12, 0, 0, 7); x.fill(); }); x.fillStyle = '#f2c14b'; x.beginPath(); x.arc(X + 262, Y + 138, 5, 0, 7); x.fill(); } else for (let i = 0; i < 6; i++) { x.fillStyle = '#7a7068'; x.fillRect(X + 22, Y + 86 + i * 14, 156, 3); }
+    };
+    box(0, 0, W, H, '#f4ead8'); box(0, 0, W, 128, INK);
+    t('The Block Book', 50, 82, `700 58px ${FS}`, '#f2c14b'); t(`${st.first} ${st.last}`.trim() || 'Your name', W - 50, 66, `700 38px ${FF}`, '#fff8ea', 640, 'right'); t('Street scout · Larkmere Row', W - 50, 104, `400 25px ${FF}`, '#eadfca', 640, 'right');
+    for (let i = 0; i * 50 < W; i++) { x.fillStyle = i % 2 ? '#fff8ea' : '#2743c7'; x.fillRect(i * 50, 128, 50, 34); }
+    box(50, 196, 760, 754, '#fffdf7', 18); box(840, 196, 710, 456, '#fffdf7', 18); box(840, 676, 710, 274, '#fffdf7', 18);
+    /* Left: the street the student found */
+    const o = st.own, a = B.parseLink(o.then), b = B.parseLink(o.now);
+    t('The street I found', 84, 246, `650 27px ${FF}`, '#6b5d52'); fit(o.street.trim() || '–', 84, 306, 54, 30, FS, '#2743c7', 690); t(o.city || '–', 84, 346, `400 29px ${FF}`, DIM, 690);
+    shop(84, 372, false); shop(476, 372, true); t('→', 430, 482, `700 54px ${FF}`, INK, 0, 'center');
+    [[a, 234], [b, 626]].forEach(([d, X]) => { t(d.ok ? d.year : '–', X, 626, `700 64px ${FS}`, INK, 0, 'center'); t(d.ok ? B.when(d).split(' ')[0] : '', X, 656, `400 23px ${FF}`, DIM, 0, 'center'); });
+    t(`${o.changes.length} of 6 changes on one block`, 84, 712, `700 30px ${FS}`);
+    B.CHANGES.forEach((c, i) => { const on = o.changes.includes(c.id), Y = 750 + i * 33; t(on ? '✓' : '·', 86, Y, `700 26px ${FF}`, on ? '#1f7a53' : '#b7a68a'); t(c.name, 122, Y, `${on ? 600 : 400} 24px ${FF}`, on ? INK : '#a89a87', 650); });
+    /* Right: the money and the three shops */
+    const paid = D.streets.filter((q) => B.slot(st, q.id).paid).map((q) => q.id), mine = B.bought(st, D), you = B.total(mine.map((q) => q.id), D, secret, paid), riv = B.total(B.botPicks(D), D, secret, paid), mx = Math.max(you, riv, B.BUDGET);
+    t('My money today', 874, 246, `650 27px ${FF}`, '#6b5d52'); t(B.money(secret ? you : B.BUDGET), 1516, 250, `700 50px ${FS}`, INK, 0, 'right');
+    [['Me', you, '#2743c7'], ['Bargain Bot', riv, '#8b7f76']].forEach(([n, v, c], i) => { const Y = 272 + i * 42; t(n, 874, Y + 24, `650 23px ${FF}`); box(1020, Y, 330, 30, '#eee1c8', 7); box(1020, Y, Math.max(8, 330 * v / mx), 30, c, 7); t(B.money(v), 1516, Y + 24, `700 24px ${FF}`, INK, 0, 'right'); });
+    t('The 3 shops I bought', 874, 390, `700 28px ${FS}`);
+    mine.slice(0, 3).forEach((q, i) => { const s = B.slot(st, q.id), k = secret && secret[q.id], Y = 404 + i * 80; box(874, Y, 642, 72, '#f7edd9', 10); box(874, Y, 9, 72, V.AWN[D.streets.indexOf(q)], 4); t(`${q.name}, ${q.city}`, 900, Y + 31, `700 25px ${FF}`, INK, 420); t(`My clue: ${s.why ? V.clueNames([s.why])[0].toLowerCase() : '–'}`, 900, Y + 58, `400 21px ${FF}`, DIM, 420);
+      if (k && s.paid) { const p = B.rentTotal(k.years) + k.worth - q.price; t((p >= 0 ? '+' : '') + B.money(p), 1500, Y + 47, `700 32px ${FF}`, p >= 0 ? '#1f7a53' : '#b5361f', 0, 'right'); } });
+    /* Right, below: Amara's shop. The reasons to buy come first and always fit; the warnings go under them. */
+    const l = st.last10, X = 874, lk = B.parseLink(l.link); t("Amara's shop", X, 717, `700 28px ${FS}`); box(1146, 688, 370, 38, '#f2c14b', 8); t('Check this street again in 2036', 1331, 714, `700 21px ${FF}`, INK, 350, 'center');
+    const door = B.shopLine(l) || '–', two = (z) => { x.font = `700 ${z}px ${FF}`; let c = '', n = 1; for (const w of door.split(' ')) { const q = c ? c + ' ' + w : w; if (x.measureText(q).width > 642 && c) { n++; c = w; } else c = q; } return n <= 2 && x.measureText(c).width <= 642; }; let size = 26; while (size > 18 && !two(size)) size -= 1;
+    let y = wrap(door, X, 758, `700 ${size}px ${FF}`, '#2743c7', 642, 31, 2) + 29;
+    const where = [l.street, l.city].filter((z) => z.trim()).join(', ') || '–', at = lk.ok ? `${lk.lat.toFixed(5)}, ${lk.lng.toFixed(5)}` : ''; x.font = `400 19px ${FF}`; const aw = at ? x.measureText(at).width + 18 : 0; x.font = `700 15px ${FF}`; const both = at && x.measureText(where).width <= 642 - aw;
+    if (both) t(at, 1516, y, `400 19px ${FF}`, DIM, 0, 'right'); fit(where, X, y, 23, 15, FF, DIM, both ? 642 - aw : 642); y += 31; /* the spot on the map, so anybody can stand there; a very long street name takes its place */
+    [['Money is coming in: ', B.goodOf(l.clues), '#1f7a53'], ['Warnings: ', B.warnOf(l.clues), '#b5361f']].forEach(([h, ids, c]) => { if (ids.length) y = wrap(h + V.join(V.clueNames(ids)).toLowerCase(), X, y, `600 20px ${FF}`, c, 642, 25, 2) + 28; });
+    return cut;
+  };
+});
+
+window.BBDATA={"practice":{"id":"practice","name":"Frankford Avenue","street":"Frankford Avenue","city":"Philadelphia","country":"United States","price":80000,"rent":800,"thenUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=HLe9CUiY9Eg1D51xxp8WMA&viewpoint=39.9712995,-75.1344367&heading=90&pitch=0&fov=85","thenDate":"September 2009","at":{"lat":39.9712995,"lng":-75.1344367},"k":{"verdict":"up","years":[0,0,800,800,900,1000,1100,1200,1300,1300,1400,1500,1600,1700,1800],"worth":240000,"nowUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=UtjVS8h8Im1wS4DXgIa4fg&viewpoint=39.9712995,-75.1344367&heading=90&pitch=0&fov=85","nowDate":"April 2025","look":"find the door beside the For Rent board, and see what is behind it today.","story":"The brick building with the For Rent board is a coffee shop now, with a hair salon next door. Across the street, there is a new apartment building where the big blue warehouse stood.","notes":"A For Rent board, a big metal door shut, and nobody on the sidewalk. But a few steps to the right, one building was brand new.","clues":["board","empty","quiet","paint"],"changes":["shops","filled","fixed","built","tables"]}},"streets":[{"id":"s1","name":"Chatsworth Road","street":"Chatsworth Road","city":"London","country":"United Kingdom","price":125000,"rent":1100,"thenUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=wH43G7UzUKcVXkX9INbzjA&viewpoint=51.5534265,-0.0447507&heading=280&pitch=0&fov=85","thenDate":"August 2008","at":{"lat":51.5534265,"lng":-0.0447507}},{"id":"s2","name":"Powell Street","street":"Powell Street","city":"San Francisco","country":"United States","price":265000,"rent":2600,"thenUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=j-g4QhhZRFXYt8Uq33F0pg&viewpoint=37.786007,-122.407989&heading=350&pitch=0&fov=85","thenDate":"April 2011","at":{"lat":37.786007,"lng":-122.407989}},{"id":"s3","name":"Broadway","street":"Broadway","city":"Gary, Indiana","country":"United States","price":60000,"rent":600,"thenUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=c2l9XzaAoi-ogyQRgxhjgg&viewpoint=41.5854447,-87.3368825&heading=250&pitch=0&fov=85","thenDate":"September 2011","at":{"lat":41.5854447,"lng":-87.3368825}},{"id":"s4","name":"Ranelagh","street":"Ranelagh","city":"Dublin","country":"Ireland","price":210000,"rent":1900,"thenUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=X6Hy_jkcGf1A0Ys9kUzjdg&viewpoint=53.3260884,-6.2557718&heading=220&pitch=0&fov=85","thenDate":"June 2009","at":{"lat":53.3260884,"lng":-6.2557718}},{"id":"s5","name":"Rua de São Paulo","street":"Rua de São Paulo","city":"Lisbon","country":"Portugal","price":160000,"rent":1300,"thenUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=zKS7bnlINroDiEy5mU57ig&viewpoint=38.7080267,-9.1451609&heading=15&pitch=0&fov=85","thenDate":"July 2009","at":{"lat":38.7080267,"lng":-9.1451609}},{"id":"s6","name":"Bridge Road","street":"Bridge Road","city":"Melbourne","country":"Australia","price":145000,"rent":1400,"thenUrl":"https://www.google.com/maps/@?api=1&map_action=pano&pano=CbTefcAwpeUisT_-4twzBw&viewpoint=-37.819093,145.005134&heading=230&pitch=0&fov=85","thenDate":"January 2010","at":{"lat":-37.819093,"lng":145.005134}}],"cities":[{"name":"Atlanta","area":"Sweet Auburn","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.755518,-84.3779&heading=90&pitch=0&fov=90"},{"name":"Denver","area":"RiNo","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.759233,-104.984479&heading=45&pitch=0&fov=90"},{"name":"Toronto","area":"West Queen West","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=43.64419,-79.41874&heading=260&pitch=0&fov=90"},{"name":"Mexico City","area":"Roma Norte","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.419147,-99.159926&heading=347&pitch=0&fov=90"},{"name":"São Paulo","area":"Pinheiros","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.564801,-46.680809&heading=190&pitch=0&fov=90"},{"name":"London","area":"Peckham","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.471926,-0.06969&heading=345&pitch=0&fov=90"},{"name":"Manchester","area":"Northern Quarter","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=53.482769,-2.236422&heading=20&pitch=0&fov=90"},{"name":"Lisbon","area":"Intendente","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=38.7214,-9.1356&heading=20&pitch=0&fov=90"},{"name":"Cape Town","area":"City center","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.9235,18.4156&heading=42&pitch=0&fov=90"},{"name":"Tokyo","area":"Shimokitazawa","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.660803,139.667551&heading=240&pitch=0&fov=90"},{"name":"Taipei","area":"Dadaocheng","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=25.053912,121.512328&heading=320&pitch=0&fov=90"},{"name":"Melbourne","area":"Footscray","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-37.799937,144.901133&heading=315&pitch=0&fov=90"}],"hint":{"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=43.64572,-79.41935&heading=345&pitch=0&fov=90","text":"This button opens a shopping street in Toronto. Click the road straight ahead about 6 times, until a tall gray building with yellow balconies is on your right. Stop beside it. That block has five kinds of change. Compare then and now in these places: the gray building, the shops in it, the white shop across the road, the traffic lights at the next corner, and the space along the sidewalk."},"a":"5Dd6XRmbwzLCbX7nlDiVdQ==","b":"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","c":"mataR/qDOBNe/tNY"};
+/* The Block Book: the live page (storage, clicks, the year counter, the scorecard picture). */
+(function () {
+  const B = window.BB, V = window.BBV, D = window.BBDATA, KEY = 'block-book-1', root = document.getElementById('app');
+  let st, meta = { secret: null, run: null, sure: false };
+  try { st = B.load(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { st = B.init(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { meta.nosave = true; } };
+  const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  async function open() {
+    if (meta.secret || !st.locked) return;
+    const raw = new TextEncoder().encode([D.practice.street, D.practice.price, B.BUDGET, D.b.length].join('|'));
+    const base = await crypto.subtle.importKey('raw', raw, 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.a), iterations: 60000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.c) }, key, b64(D.b));
+    meta.secret = JSON.parse(new TextDecoder().decode(out)); render();
+  }
+  function render() {
+    const a = document.activeElement, k = a && a.dataset && a.dataset.a ? [a.dataset.a, a.dataset.id, a.dataset.v, a.dataset.k] : null, pos = a && 'selectionStart' in a ? a.selectionStart : null;
+    root.innerHTML = V.view(st, D, meta);
+    if (k) { const e = [...root.querySelectorAll('[data-a]')].find((x) => x.dataset.a === k[0] && x.dataset.id === k[1] && x.dataset.v === k[2] && x.dataset.k === k[3]); if (e && !e.disabled) { e.focus({ preventScroll: true }); if (pos != null && e.setSelectionRange && e.type === 'text') e.setSelectionRange(pos, pos); } }
+    const c = document.getElementById('bb-canvas'); if (c) window.BBCARD(c, st, D, meta.secret);
+  }
+  /* While the years run, change only the parts that differ. The other streets keep their buttons, so a click on them isn't lost. */
+  function patch() {
+    const d = document.createElement('div'); d.innerHTML = V.view(st, D, meta); const a = [...root.querySelectorAll('[data-part]')], b = [...d.querySelectorAll('[data-part]')];
+    if (a.length !== b.length) return render(); a.forEach((x, i) => { if (x.outerHTML !== b[i].outerHTML) x.replaceWith(b[i]); });
+  }
+  /* An edit after saving: the picture in the Downloads folder is old now. */
+  const print = () => JSON.stringify({ ...st, tab: '' }), stale = () => { if (meta.saved && meta.savedAs !== print()) { meta.saved = null; meta.changed = true; } };
+  const act = (a) => { st = B.reduce(st, a, D); stale(); save(); render(); };
+  function run(id) {
+    const n = (id === 'practice' ? D.practice.k : meta.secret[id]).years.length; let i = 0; meta.run = { id, i }; act({ t: 'paid', id });
+    const fast = matchMedia('(prefers-reduced-motion: reduce)').matches ? 40 : 330;
+    const tick = () => { i++; if (i >= n) { meta.run = null; patch(); return; } meta.run = { id, i }; patch(); setTimeout(tick, fast); }; setTimeout(tick, fast);
+  }
+  function saveCard() {
+    const c = document.getElementById('bb-canvas'), name = B.fileBase(st) + '_scorecard.png', as = print();
+    c.toBlob((blob) => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); meta.saved = name; meta.changed = false; meta.savedAs = as; stale(); render(); }, 'image/png');
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return; const { a, id, v } = b.dataset;
+    if (a !== 'reset' && meta.sure) meta.sure = false;
+    if (meta.run && (a === 'run' || a === 'reset')) return;
+    if (a === 'tab') { act({ t: 'tab', tab: v }); window.scrollTo(0, 0); open(); }
+    else if (a === 'clue') act({ t: 'clue', id, clue: v });
+    else if (a === 'buy') act({ t: 'buy', id });
+    else if (a === 'lock') { act({ t: 'lock' }); act({ t: 'tab', tab: 'payday' }); window.scrollTo(0, 0); open(); }
+    else if (a === 'verdict') act({ t: 'verdict', id, v });
+    else if (a === 'run') run(id);
+    else if (a === 'change') act({ t: 'change', id: v });
+    else if (a === 'lastclue') act({ t: 'lastclue', clue: v });
+    else if (a === 'usenow' || a === 'oldlast' || a === 'oldown') act({ t: a });
+    else if (a === 'save') saveCard();
+    else if (a === 'copy') { const t = st.own[v]; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { meta.copied = `Copied the ${v} link.`; render(); }, () => { meta.copied = 'Copy it from Your Street instead.'; render(); }); }
+    else if (a === 'reset') { if (meta.sure) { meta = { secret: null, run: null, sure: false }; act({ t: 'reset' }); } else { meta.sure = true; render(); } }
+  });
+  root.addEventListener('change', (e) => { const x = e.target.closest('select[data-a]'); if (!x) return; if (x.dataset.a === 'why') act({ t: 'why', id: x.dataset.id, clue: x.value }); else act({ t: x.dataset.a, k: x.dataset.k, v: x.value }); });
+  root.addEventListener('input', (e) => { const x = e.target.closest('input[data-a]'); if (x) act({ t: x.dataset.a, k: x.dataset.k, v: x.value }); });
+  window.addEventListener('storage', (e) => { if (e.key === KEY && e.newValue) { st = B.load(JSON.parse(e.newValue)); stale(); render(); open(); } });
+  render(); open();
+})();
+</script></body></html>
